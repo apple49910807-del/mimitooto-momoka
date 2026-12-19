@@ -6,7 +6,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="耳と音">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#eb0c31">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -57,7 +56,7 @@ async function unlock(pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   window.__PRKEY=key;   // 教材ごとの別ファイル(m_*.bin)の復号に使う（メモリ上だけ）
   const html=new TextDecoder().decode(pt);
-  document.open(); document.write(html); document.close();
+  document.open(); document.write(html.replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g,'').replace('r.top<90','r.top<(matchMedia("(display-mode: standalone)").matches?170:90)')+"<style>/*top-fix*/@media (display-mode: standalone){body header{position:sticky;top:0;z-index:20}}<\/style>"); document.close();
 }
 return unlock;
 })();
